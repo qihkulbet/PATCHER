@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071326">
+  <title>QIHZZ PATCHER</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">Q</span><span>QIHZZ <b>PATCHER</b><small>VIDEO TOOLKIT</small></span></a>
+    <div class="top-status"><i></i> BROWSER PROCESSING</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span></span> NEXT-GEN VIDEO WORKSPACE</div>
+      <h1>Make your video<br><em>move beyond limits.</em></h1>
+      <p>Proses video langsung di browser. Pilih mode remux tanpa encode ulang atau pemrosesan FPS dan resolusi.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-head"><div><span class="step">01</span><h2>Input video</h2></div><span class="muted">MP4 · MOV · WEBM · MKV*</span></div>
+      <label class="dropzone" id="dropzone" for="videoInput">
+        <input id="videoInput" type="file" accept="video/*,.mkv,.mov,.mp4,.webm">
+        <span class="upload-icon">↑</span>
+        <strong>Drop your video here</strong>
+        <span class="muted">atau <u>pilih file dari perangkat</u></span>
+        <small id="fileInfo">Maksimum mengikuti memori dan kemampuan browser perangkat.</small>
+      </label>
+
+      <div class="section-head settings-head"><div><span class="step">02</span><h2>Processing settings</h2></div><span class="badge">CUSTOMIZE</span></div>
+      <div class="settings-grid">
+        <div class="setting-card wide">
+          <label class="label">PROCESSING MODE</label>
+          <div class="mode-options">
+            <label class="mode selected"><input type="radio" name="mode" value="copy" checked><span class="radio"></span><span><b>Zero Re-encoding</b><small>Remux / salin stream tanpa encode ulang.</small></span><span class="mode-tag">FAST</span></label>
+            <label class="mode"><input type="radio" name="mode" value="convert"><span class="radio"></span><span><b>FPS & Scale Processing</b><small>Encode ulang untuk mengubah FPS atau ukuran.</small></span><span class="mode-tag blue">PRO</span></label>
+          </div>
+          <div class="notice" id="modeNotice">Mode ini mempertahankan stream video dan audio. FPS serta resolusi asli tidak diubah.</div>
+        </div>
+        <div class="setting-card">
+          <label class="label" for="fps">TARGET FPS</label>
+          <select id="fps" disabled><option value="60">60 FPS</option><option value="90">90 FPS</option><option value="120">120 FPS</option></select>
+          <small class="hint">Digunakan pada FPS & Scale Processing.</small>
+        </div>
+        <div class="setting-card">
+          <label class="label" for="scale">SCALE FACTOR</label>
+          <select id="scale" disabled><option value="1">1.0× — Original</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2.0×</option></select>
+          <small class="hint">Memperbesar dimensi output; bukan AI upscaling.</small>
+        </div>
+        <div class="setting-card wide output-card">
+          <label class="label">OUTPUT FILE</label>
+          <div class="output-name"><span>QIHZZ_</span><input id="outputName" value="patched_video" maxlength="48" aria-label="Nama file output"><span>.mp4</span></div>
+        </div>
+      </div>
+
+      <button class="process-btn" id="processBtn" disabled><span>✦</span> START PATCHING <b>→</b></button>
+      <div class="progress-panel" id="progressPanel">
+        <div class="progress-top"><b id="progressTitle">READY TO PROCESS</b><span id="progressPercent">0%</span></div>
+        <div class="progress-track"><div id="progressFill"></div></div>
+        <p id="progressText">Pilih video untuk memulai.</p>
+      </div>
+      <div class="log-panel">
+        <div class="log-head"><span>PROCESS LOG</span><span class="live-dot">● LIVE</span></div>
+        <div id="log" class="log-content"><p><time>SYS</time> QIHZZ PATCHER initialized.</p><p><time>SYS</time> Menunggu file video...</p></div>
+      </div>
+      <a id="downloadBtn" class="download-btn" hidden>↓ DOWNLOAD PROCESSED VIDEO</a>
+      <div class="footnote">*Dukungan format bergantung pada codec di dalam file. Pemrosesan dilakukan di browser menggunakan FFmpeg.wasm; file tidak diunggah ke server ini.</div>
+    </section>
+    <footer>© 2026 QIHZZ PATCHER <span>BUILT FOR CREATORS</span></footer>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
