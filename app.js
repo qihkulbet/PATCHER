@@ -55,11 +55,25 @@ async function loadEngine(){
   ffmpeg.on("progress", ({progress}) => {
     if(Number.isFinite(progress)) setProgress(Math.max(5,Math.min(96,progress*100)),"PROCESSING", "Sedang memproses video...");
   });
-  const coreBase = "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd";
-  await ffmpeg.load({
-    coreURL: await toBlobURL(`${coreBase}/ffmpeg-core.js`, "text/javascript"),
-    wasmURL: await toBlobURL(`${coreBase}/ffmpeg-core.wasm`, "application/wasm")
-  });
+  const coreBase =
+    "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.10/dist/umd";
+
+    const classWorkerURL = await toBlobURL(
+      "https://esm.sh/@ffmpeg/ffmpeg@0.12.10/es2022/worker.js",
+        "text/javascript"
+        );
+
+        await ffmpeg.load({
+          classWorkerURL,
+            coreURL: await toBlobURL(
+                `${coreBase}/ffmpeg-core.js`,
+                    "text/javascript"
+                      ),
+                        wasmURL: await toBlobURL(
+                            `${coreBase}/ffmpeg-core.wasm`,
+                                "application/wasm"
+                                  )
+                                  });
   loaded = true; log("Mesin FFmpeg siap.");
 }
 
